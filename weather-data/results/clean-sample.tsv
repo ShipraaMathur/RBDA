@@ -1,0 +1,6 @@
+station_id	hour_utc	hour_nyc	local_date	local_hour	iso_weekday	local_month	temperature_c	temperature_observed_at_utc	precipitation_1h_mm	precipitation_observed_at_utc	precipitation_trace	present_weather_codes	source_report_count
+72055399999	2016-07-20T23:00:00Z	2016-07-20T19:00:00-04:00	2016-07-20	19	3	7	26.0	2016-07-20T23:55:00Z	\N	\N	\N	\N	3
+72055399999	2016-07-21T02:00:00Z	2016-07-20T22:00:00-04:00	2016-07-20	22	3	7	24.0	2016-07-21T02:55:00Z	\N	\N	\N	\N	3
+72055399999	2016-07-21T06:00:00Z	2016-07-21T02:00:00-04:00	2016-07-21	2	4	7	23.0	2016-07-21T06:55:00Z	\N	\N	\N	\N	3
+72055399999	2016-07-21T13:00:00Z	2016-07-21T09:00:00-04:00	2016-07-21	9	4	7	26.0	2016-07-21T13:55:00Z	\N	\N	\N	\N	3
+72055399999	2016-07-21T17:00:00Z	2016-07-21T13:00:00-04:00	2016-07-21	13	4	7	31.0	2016-07-21T17:55:00Z	\N	\N	\N	\N	3

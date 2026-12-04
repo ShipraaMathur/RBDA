@@ -1,0 +1,9 @@
+metric	count	percent_of_observations
+observations	5966572	100.000
+temperature_valid	5490640	92.023
+temperature_missing_sentinel	464418	7.784
+temperature_quality_rejected	11514	0.193
+valid_one_hour_precipitation	2866430	48.041
+valid_present_weather	1457967	24.436
+daily_monthly_reports_excluded	126425	2.119
+expected_reports_eligible_for_hourly_cleaning	5840147	97.881
