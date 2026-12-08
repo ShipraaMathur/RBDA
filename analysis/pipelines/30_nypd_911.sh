@@ -11,9 +11,12 @@
 # are copied into analysis/work/ with only those path lines changed to the
 # paths in env.sh, and then run unchanged otherwise.
 #
-# If this node cannot reach data.cityofnewyork.us, download the CSVs on a
-# laptop with ingestion/download_nypd_cfs.sh, upload them through
-# https://dataproc.hpc.nyu.edu/ingest, and set NYPD_INGEST_URI to that gs:// folder.
+# Raw data sources, in order of preference:
+#   NYPD_INGEST_URI set     copy from that gs:// folder with distcp
+#   NYPD_SOURCE=opendata    NYC Open Data API (owner's download script); when
+#                           the API does not answer, github is used instead
+#   NYPD_SOURCE=github      the owner's 24 gzipped monthly CSVs in Git LFS,
+#                           checked against the row counts in his download log
 #
 # Optional: export SOCRATA_APP_TOKEN=<token> to avoid API throttling.
 # Usage: bash analysis/pipelines/30_nypd_911.sh
@@ -27,6 +30,37 @@ if hdfs_done "$NYPD_CLEAN" && [ "$FORCE" != "1" ]; then
   exit 0
 fi
 
+# Download the owner's gzipped monthly CSVs from Git LFS, check each month's
+# row count against his download log, and load the uncompressed CSV into HDFS.
+fetch_nypd_from_github() {
+  local dl="$WORK_DIR/nypd_download" y m name expected rows
+  mkdir -p "$dl"
+  log "Downloading the 24 monthly NYPD files from $NYPD_GITHUB_LFS (about 850 MB compressed)"
+  curl -fsSL --retry 3 -o "$dl/download_log.txt" "$NYPD_GITHUB_RAW/download_log.txt" \
+    || die "could not download $NYPD_GITHUB_RAW/download_log.txt"
+  for y in 2023 2024; do
+    for m in 01 02 03 04 05 06 07 08 09 10 11 12; do
+      name="cfs_${y}_${m}"
+      if hdfs dfs -test -e "$NYPD_RAW/$name.csv"; then
+        echo "  $name: already in HDFS"; continue
+      fi
+      expected=$(awk -v k="$y-$m" '$1 == k { sub("expected=", "", $2); v = $2 } END { print v }' "$dl/download_log.txt")
+      [ -n "$expected" ] || die "no expected row count for $y-$m in the download log"
+      curl -fL --retry 3 --retry-delay 5 -sS -o "$dl/$name.csv.gz" "$NYPD_GITHUB_LFS/$name.csv.gz" \
+        || die "download failed: $name.csv.gz (rerun to continue)"
+      gzip -t "$dl/$name.csv.gz" || die "$name.csv.gz is not a valid gzip file (rerun to download it again)"
+      gunzip -c "$dl/$name.csv.gz" > "$dl/$name.csv"
+      rows=$(( $(wc -l < "$dl/$name.csv") - 1 ))
+      if [ "$rows" -lt "$expected" ]; then
+        die "$name has $rows rows, expected $expected"
+      fi
+      hdfs dfs -put -f "$dl/$name.csv" "$NYPD_RAW/$name.csv" || die "hdfs put failed for $name.csv"
+      echo "  $name: $rows rows (expected $expected), loaded"
+      rm -f "$dl/$name.csv" "$dl/$name.csv.gz"
+    done
+  done
+}
+
 # 1. Raw CSVs in HDFS (24 monthly files)
 in_hdfs=$(hdfs_count_files "$NYPD_RAW" '^cfs_[0-9]{4}_[0-9]{2}\.csv$')
 if [ "$in_hdfs" -lt 24 ]; then
@@ -36,10 +70,23 @@ if [ "$in_hdfs" -lt 24 ]; then
     log "Copying from $NYPD_INGEST_URI with distcp"
     hadoop distcp -update "$NYPD_INGEST_URI" "$NYPD_RAW" || die "distcp failed"
   else
-    log "Downloading 2023-2024 month by month from NYC Open Data (about 4.9 GB)"
-    (cd "$src" && bash ingestion/download_nypd_cfs.sh) || die "NYPD download failed. Rerun to retry the failed months."
-    log "Loading into HDFS: $NYPD_RAW"
-    hdfs dfs -put -f "$src"/data/raw/cfs_*.csv "$NYPD_RAW"/ || die "hdfs put failed"
+    source_used="$NYPD_SOURCE"
+    if [ "$source_used" = "opendata" ]; then
+      code=$(curl -sS -m 30 -o /dev/null -w '%{http_code}' \
+        "https://data.cityofnewyork.us/resource/d6zx-ckhd.csv?\$select=count(*)&\$where=incident_date%3E='2023-01-01T00:00:00'%20AND%20incident_date%3C'2023-01-02T00:00:00'" 2>/dev/null)
+      if [ "$code" != "200" ]; then
+        warn "NYC Open Data answered HTTP ${code:-none}; using the owner's copies on GitHub instead"
+        source_used="github"
+      fi
+    fi
+    if [ "$source_used" = "github" ]; then
+      fetch_nypd_from_github
+    else
+      log "Downloading 2023-2024 month by month from NYC Open Data (about 4.9 GB)"
+      (cd "$src" && bash ingestion/download_nypd_cfs.sh) || die "NYPD download failed. Rerun to retry, or set NYPD_SOURCE=github."
+      log "Loading into HDFS: $NYPD_RAW"
+      hdfs dfs -put -f "$src"/data/raw/cfs_*.csv "$NYPD_RAW"/ || die "hdfs put failed"
+    fi
   fi
   in_hdfs=$(hdfs_count_files "$NYPD_RAW" '^cfs_[0-9]{4}_[0-9]{2}\.csv$')
   [ "$in_hdfs" -eq 24 ] || die "Expected 24 monthly CSVs in $NYPD_RAW, found $in_hdfs"

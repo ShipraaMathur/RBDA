@@ -41,6 +41,14 @@ export MTA_CLEAN="${MTA_CLEAN:-$HDFS_HOME/mta/clean}"
 #   export NYPD_INGEST_URI=gs://nyu-dataproc-hdfs-ingest/tt3124_nypd_cfs
 #   export MTA_INGEST_URI=gs://nyu-dataproc-hdfs-ingest/<folder>
 export NYPD_INGEST_URI="${NYPD_INGEST_URI:-}"
+# Where the NYPD step downloads the raw CSVs from when they are not in HDFS:
+#   opendata  NYC Open Data API (the owner's download script). If the API does
+#             not answer, the step switches to github automatically.
+#   github    the 24 gzipped monthly CSVs the owner keeps in Git LFS in
+#             https://github.com/tenzin3/nyc-911-analytics (data/lfs/)
+export NYPD_SOURCE="${NYPD_SOURCE:-opendata}"
+export NYPD_GITHUB_LFS="${NYPD_GITHUB_LFS:-https://media.githubusercontent.com/media/tenzin3/nyc-911-analytics/main/data/lfs}"
+export NYPD_GITHUB_RAW="${NYPD_GITHUB_RAW:-https://raw.githubusercontent.com/tenzin3/nyc-911-analytics/main/data/lfs}"
 export MTA_INGEST_URI="${MTA_INGEST_URI:-}"
 
 # ---------------------------------------------------------------------------

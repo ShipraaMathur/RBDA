@@ -81,8 +81,13 @@ bash analysis/run_all.sh citibike mta hive queries
 
 ### When the cluster cannot reach a data source
 
-If `00_check_cluster.sh` shows that a site is unreachable, download that
-dataset on a laptop with its owner's script, upload the files through the NYU
+NYPD needs nothing extra: when NYC Open Data does not answer, the step
+downloads the owner's 24 monthly files from his GitHub repository instead
+(`tenzin3/nyc-911-analytics`, `data/lfs/`) and checks every month's row count
+against his download log. Set `NYPD_SOURCE=github` to use that copy directly.
+
+For any other site that is unreachable, download that dataset on a laptop
+with its owner's script, upload the files through the NYU
 Data Ingest Console (https://dataproc.hpc.nyu.edu/ingest), and give the
 bucket folder to the pipeline:
 
@@ -100,7 +105,7 @@ For Citi Bike, upload the 13 zip files to `~/citibike_zips` as described in
 | --- | --- | --- | --- | --- |
 | Citi Bike | `ingest/fetch_zips.sh` | `ingest/ingest_local_zips.sh` | `profile/run_profile.sh`, `clean/run_clean.sh` | `/user/<login>/citibike/clean/borough_hour` |
 | Weather | `scripts/04` (01-03 with `REFRESH_MANIFEST=1`) | `scripts/05` | `scripts/06` profile, `scripts/07` clean | `/user/<login>/nyc-weather-profiling/clean` |
-| NYPD 911 | `ingestion/download_nypd_cfs.sh` | `hdfs dfs -put` | `profiling/`, `cleaning/` jobs | `/user/<login>/nypd_cfs_clean` |
+| NYPD 911 | `ingestion/download_nypd_cfs.sh`, or the owner's copies on GitHub | `hdfs dfs -put` | `profiling/`, `cleaning/` jobs | `/user/<login>/nypd_cfs_clean` |
 | MTA | `mta_ingest_linux.sh` | `hdfs dfs -put` | `scripts/profile.sh`, `project.sh`, `aggregate.sh`, `clean.sh`, `validate.sh`, `quality.sh` | `/user/<login>/mta/clean` |
 
 Notes:
@@ -109,8 +114,9 @@ Notes:
   them into `analysis/work/` and changes only the `INPUT`, `OUTPUT`, `RAW` and
   `CLEAN` lines to the paths in `env.sh`.
 - **MTA.** The MTA jobs were written for Hadoop local mode with Java 17 and
-  Maven. The cluster runs Java 11, so the pipeline downloads a JDK 17 and Maven
-  into `analysis/tools/` and runs the jobs on the master node as the owner's
+  Maven. The cluster runs Java 11 and Maven 3.8, which is too old for the MTA
+  build settings, so the pipeline downloads JDK 17 and Maven 3.9 into
+  `analysis/tools/` and runs the jobs on the master node as the owner's
   scripts define them. The original `ingest.sh` uses the macOS form of `date`,
   so `mta_ingest_linux.sh` reproduces it for Linux with the same files and row
   count checks. The cleaned table is then copied into HDFS. Peak local disk use
@@ -220,6 +226,7 @@ All settings are in `env.sh`. The most useful ones:
 | --- | --- | --- |
 | `CITIBIKE_HOURLY`, `WEATHER_CLEAN`, `NYPD_CLEAN`, `MTA_CLEAN` | your HDFS home | Cleaned inputs for Hive |
 | `NYPD_INGEST_URI`, `MTA_INGEST_URI` | empty | Copy raw files from a gs:// folder instead of downloading |
+| `NYPD_SOURCE` | `opendata` | `github` downloads the owner's monthly files from GitHub instead of the API |
 | `HIVE_DB` | `rbda_<login>` | Hive database name |
 | `HIVE_CMD` | `hive`, else Beeline | For example `beeline -u jdbc:hive2://localhost:10000 -n $(whoami)` |
 | `TRINO_SERVER` | `http://localhost:8060` | Trino coordinator |

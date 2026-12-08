@@ -62,7 +62,18 @@ ensure_jdk17_and_maven() {
   export PATH="$JAVA_HOME/bin:$PATH"
   log "Using Java $(java_major "$JAVA_HOME/bin/java") at $JAVA_HOME"
 
-  if ! command -v mvn >/dev/null 2>&1; then
+  # The MTA pom sets maven.compiler.release=17 without pinning the compiler
+  # plugin. Maven before 3.9 defaults to compiler plugin 3.1, which ignores
+  # that setting and fails on Java 17, so an older system Maven is not used.
+  local have_mvn=0 mvn_version
+  if command -v mvn >/dev/null 2>&1; then
+    mvn_version=$(mvn -v 2>/dev/null | awk '/Apache Maven/ { print $3; exit }')
+    case "$mvn_version" in
+      3.9.*|3.1[0-9].*|4.*) have_mvn=1 ;;
+      *) log "System Maven ${mvn_version:-unknown} is older than 3.9; using a local Maven instead" ;;
+    esac
+  fi
+  if [ "$have_mvn" -eq 0 ]; then
     local mv=3.9.9
     if [ ! -x "$TOOLS_DIR/apache-maven-$mv/bin/mvn" ]; then
       log "Maven not found; downloading Maven $mv into $TOOLS_DIR"
