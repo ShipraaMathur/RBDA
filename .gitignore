@@ -1,0 +1,9 @@
+# Raw downloads written into the repository by the pipelines (several GB each).
+# The data lives in HDFS; only code, small samples and results are committed.
+weather-data/data/raw/
+nyc-911-data/data/raw/
+mta-data/data/
+mta-data/data_*/
+mta-data/out/
+mta-data/target/
+.DS_Store
