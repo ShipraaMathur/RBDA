@@ -128,7 +128,7 @@ Progress is logged to `analysis/logs/run_all.log`. Rerunning the same command af
 - [x] Analysis pipeline (`analysis/`): Hive model, baselines, Trino queries
 - [x] Hive tables and query results from the full data (Trino and Hive agree)
 - [x] Report figures (`analysis/figures/`)
-- [ ] Tableau dashboard
+- [ ] Tableau dashboard (handoff notes in [`analysis/TABLEAU.md`](analysis/TABLEAU.md))
 - [ ] Taxi dataset
 - [ ] Final report
 
