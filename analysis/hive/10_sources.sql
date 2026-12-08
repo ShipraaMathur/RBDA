@@ -138,6 +138,9 @@ LOCATION '${hivevar:weather_clean}';
 -- MTA subway: one row per station per hour (mta-data validate step).
 -- CSV with quoted station names and a header line in every part file.
 -- OpenCSVSerde reads every column as a string. They are cast in step 3.
+-- Its defaults (comma separator, double-quote quoting) match this file, so no
+-- SERDEPROPERTIES are given. Writing the quote character out confuses the
+-- Hive CLI, which then fails to split the file into statements.
 -- ---------------------------------------------------------------------------
 DROP TABLE IF EXISTS src_mta_station_hour;
 CREATE EXTERNAL TABLE src_mta_station_hour (
@@ -151,7 +154,6 @@ CREATE EXTERNAL TABLE src_mta_station_hour (
   longitude          STRING
 )
 ROW FORMAT SERDE 'org.apache.hadoop.hive.serde2.OpenCSVSerde'
-WITH SERDEPROPERTIES ('separatorChar' = ',', 'quoteChar' = '"')
 STORED AS TEXTFILE
 LOCATION '${hivevar:mta_clean}'
 TBLPROPERTIES ('skip.header.line.count'='1');
