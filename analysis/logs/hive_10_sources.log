@@ -1,0 +1,51 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/lib/tez/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/lib/hadoop/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/lib/tez/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/lib/hadoop/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+Hive Session ID = 1ea00dee-595c-44b3-a38e-2eca7da95879
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: true
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by org.apache.hadoop.hive.common.StringInternUtils (file:/usr/lib/hive/lib/hive-common-3.1.3.jar) to field java.net.URI.string
+WARNING: Please consider reporting this to the maintainers of org.apache.hadoop.hive.common.StringInternUtils
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+Hive Session ID = 3666deec-9da2-4c5e-858a-281c6571841a
+OK
+Time taken: 2.439 seconds
+OK
+Time taken: 0.471 seconds
+OK
+Time taken: 2.507 seconds
+OK
+Time taken: 1.238 seconds
+OK
+Time taken: 1.725 seconds
+OK
+Time taken: 0.765 seconds
+OK
+Time taken: 1.737 seconds
+OK
+Time taken: 1.001 seconds
+OK
+Time taken: 1.732 seconds
+OK
+Time taken: 1.026 seconds
+OK
+Time taken: 1.73 seconds
+OK
+Time taken: 1.01 seconds
+OK
+Time taken: 3.992 seconds
+OK
+Time taken: 1.487 seconds
+OK
+Time taken: 0.489 seconds
+OK
+Time taken: 1.254 seconds

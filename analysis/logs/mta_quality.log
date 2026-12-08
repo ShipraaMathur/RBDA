@@ -1,0 +1,49 @@
+
+===== Data quality: duplicates and missing hours =====
+rows read                 7654276 (unparseable: 0)
+stations                  428
+hour range                2023-01-01T00:00 .. 2024-12-31T23:00 (17544 hours)
+-- duplicates (same station + hour) --
+duplicate keys            247954 (identical values: 551, conflicting: 247403) in 27 stations
+  DUP  601  2023-01-01T00:00  2  CONFLICTING
+  DUP  601  2023-01-01T01:00  2  CONFLICTING
+  DUP  601  2023-01-01T03:00  2  CONFLICTING
+  DUP  601  2023-01-01T05:00  2  CONFLICTING
+  DUP  601  2023-01-01T06:00  2  CONFLICTING
+  DUP  601  2023-01-01T07:00  3  CONFLICTING
+  DUP  601  2023-01-01T08:00  3  CONFLICTING
+  DUP  601  2023-01-01T09:00  2  CONFLICTING
+  DUP  601  2023-01-01T10:00  2  CONFLICTING
+  DUP  601  2023-01-01T11:00  2  CONFLICTING
+-- missing hours per station (between each station's first and last row) --
+missing station-hours     153882 across 372 stations (856 DST spring-forward hours not counted)
+worst stations (missing hours / expected hours):
+  station 253    missing 3458    of 17544  (active 2023-01-01T00:00 .. 2024-12-31T23:00)
+  station 202    missing 3238    of 17543  (active 2023-01-01T00:00 .. 2024-12-31T22:00)
+  station 252    missing 2865    of 17544  (active 2023-01-01T00:00 .. 2024-12-31T23:00)
+  station 251    missing 2729    of 17543  (active 2023-01-01T00:00 .. 2024-12-31T22:00)
+  station 247    missing 2656    of 17544  (active 2023-01-01T00:00 .. 2024-12-31T23:00)
+  station 86     missing 2500    of 17543  (active 2023-01-01T01:00 .. 2024-12-31T23:00)
+  station 199    missing 2278    of 17544  (active 2023-01-01T00:00 .. 2024-12-31T23:00)
+  station 85     missing 2273    of 17544  (active 2023-01-01T00:00 .. 2024-12-31T23:00)
+  station 246    missing 2234    of 17544  (active 2023-01-01T00:00 .. 2024-12-31T23:00)
+  station 224    missing 2221    of 17544  (active 2023-01-01T00:00 .. 2024-12-31T23:00)
+longest gaps:
+  station 282    2024-07-12T15:00 .. 2024-07-25T04:00  (302 hours)
+  station 286    2024-07-12T16:00 .. 2024-07-23T11:00  (260 hours)
+  station 284    2024-07-20T00:00 .. 2024-07-28T16:00  (209 hours)
+  station 282    2024-07-03T17:00 .. 2024-07-12T08:00  (208 hours)
+  station 284    2024-08-03T20:00 .. 2024-08-10T18:00  (167 hours)
+  station 286    2024-07-08T01:00 .. 2024-07-12T13:00  (109 hours)
+  station 114    2023-08-31T19:00 .. 2023-09-05T04:00  (106 hours)
+  station 446    2024-04-21T03:00 .. 2024-04-25T12:00  (106 hours)
+  station 286    2024-08-02T09:00 .. 2024-08-06T10:00  (98 hours)
+  station 286    2024-07-26T15:00 .. 2024-07-30T14:00  (96 hours)
+-- system-wide --
+hours with no rows at all 0 (+2 DST hours)
+hours with fewest stations reporting:
+  2023-07-03T02:00  390 stations
+  2023-02-26T02:00  391 stations
+  2023-06-04T02:00  394 stations
+  2023-06-05T02:00  394 stations
+  2023-05-22T02:00  396 stations

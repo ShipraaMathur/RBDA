@@ -1,0 +1,214 @@
+Using /usr/lib/hadoop/hadoop-streaming-3.3.6.jar
+packageJobJar: [] [/usr/lib/hadoop/hadoop-streaming-3.3.6.jar] /tmp/streamjob6135017058251553647.jar tmpDir=null
+2026-12-08 17:53:13,242 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at nyu-dataproc-m.c.hpc-dataproc-19b8.internal./192.168.1.70:8032
+2026-12-08 17:53:13,435 INFO client.AHSProxy: Connecting to Application History server at nyu-dataproc-m.c.hpc-dataproc-19b8.internal./192.168.1.70:10200
+2026-12-08 17:53:15,074 INFO client.DefaultNoHARMFailoverProxyProvider: Connecting to ResourceManager at nyu-dataproc-m.c.hpc-dataproc-19b8.internal./192.168.1.70:8032
+2026-12-08 17:53:15,075 INFO client.AHSProxy: Connecting to Application History server at nyu-dataproc-m.c.hpc-dataproc-19b8.internal./192.168.1.70:10200
+2026-12-08 17:53:15,383 INFO mapreduce.JobResourceUploader: Disabling Erasure Coding for path: /tmp/hadoop-yarn/staging/sam9907_nyu_edu/.staging/job_1788279331828_14799
+2026-12-08 17:53:15,927 INFO mapred.FileInputFormat: Total input files to process : 24
+2026-12-08 17:53:15,984 INFO mapreduce.JobSubmitter: number of splits:48
+2026-12-08 17:53:16,163 INFO mapreduce.JobSubmitter: Submitting tokens for job: job_1788279331828_14799
+2026-12-08 17:53:16,163 INFO mapreduce.JobSubmitter: Executing with tokens: []
+2026-12-08 17:53:16,361 INFO conf.Configuration: resource-types.xml not found
+2026-12-08 17:53:16,361 INFO resource.ResourceUtils: Unable to find 'resource-types.xml'.
+2026-12-08 17:53:16,436 INFO impl.YarnClientImpl: Submitted application application_1788279331828_14799
+2026-12-08 17:53:16,471 INFO mapreduce.Job: The url to track the job: http://nyu-dataproc-m.c.hpc-dataproc-19b8.internal.:8088/proxy/application_1788279331828_14799/
+2026-12-08 17:53:16,473 INFO mapreduce.Job: Running job: job_1788279331828_14799
+2026-12-08 17:53:25,592 INFO mapreduce.Job: Job job_1788279331828_14799 running in uber mode : false
+2026-12-08 17:53:25,593 INFO mapreduce.Job:  map 0% reduce 0%
+2026-12-08 17:53:49,854 INFO mapreduce.Job:  map 2% reduce 0%
+2026-12-08 17:53:50,861 INFO mapreduce.Job:  map 10% reduce 0%
+2026-12-08 17:53:51,868 INFO mapreduce.Job:  map 26% reduce 0%
+2026-12-08 17:53:52,875 INFO mapreduce.Job:  map 31% reduce 0%
+2026-12-08 17:53:54,887 INFO mapreduce.Job:  map 34% reduce 0%
+2026-12-08 17:53:55,895 INFO mapreduce.Job:  map 46% reduce 0%
+2026-12-08 17:53:56,902 INFO mapreduce.Job:  map 54% reduce 0%
+2026-12-08 17:53:57,909 INFO mapreduce.Job:  map 71% reduce 0%
+2026-12-08 17:53:58,915 INFO mapreduce.Job:  map 83% reduce 0%
+2026-12-08 17:53:59,922 INFO mapreduce.Job:  map 86% reduce 0%
+2026-12-08 17:54:00,927 INFO mapreduce.Job:  map 87% reduce 0%
+2026-12-08 17:54:01,933 INFO mapreduce.Job:  map 95% reduce 0%
+2026-12-08 17:54:02,939 INFO mapreduce.Job:  map 100% reduce 0%
+2026-12-08 17:54:15,011 INFO mapreduce.Job:  map 100% reduce 4%
+2026-12-08 17:54:16,016 INFO mapreduce.Job:  map 100% reduce 8%
+2026-12-08 17:54:17,021 INFO mapreduce.Job:  map 100% reduce 17%
+2026-12-08 17:54:18,027 INFO mapreduce.Job:  map 100% reduce 21%
+2026-12-08 17:54:19,032 INFO mapreduce.Job:  map 100% reduce 25%
+2026-12-08 17:54:20,038 INFO mapreduce.Job:  map 100% reduce 29%
+2026-12-08 17:54:21,043 INFO mapreduce.Job:  map 100% reduce 48%
+2026-12-08 17:54:22,048 INFO mapreduce.Job:  map 100% reduce 70%
+2026-12-08 17:54:23,053 INFO mapreduce.Job:  map 100% reduce 73%
+2026-12-08 17:54:24,059 INFO mapreduce.Job:  map 100% reduce 88%
+2026-12-08 17:54:25,064 INFO mapreduce.Job:  map 100% reduce 90%
+2026-12-08 17:54:26,069 INFO mapreduce.Job:  map 100% reduce 94%
+2026-12-08 17:54:27,074 INFO mapreduce.Job:  map 100% reduce 100%
+2026-12-08 17:54:29,093 INFO mapreduce.Job: Job job_1788279331828_14799 completed successfully
+2026-12-08 17:54:29,207 INFO mapreduce.Job: Counters: 88
+	File System Counters
+		FILE: Number of bytes read=4372572137
+		FILE: Number of bytes written=8766365582
+		FILE: Number of read operations=0
+		FILE: Number of large read operations=0
+		FILE: Number of write operations=0
+		HDFS: Number of bytes read=5126558939
+		HDFS: Number of bytes written=522473353
+		HDFS: Number of read operations=264
+		HDFS: Number of large read operations=0
+		HDFS: Number of write operations=72
+		HDFS: Number of bytes read erasure-coded=0
+	Job Counters 
+		Killed map tasks=1
+		Killed reduce tasks=1
+		Launched map tasks=48
+		Launched reduce tasks=25
+		Data-local map tasks=13
+		Rack-local map tasks=35
+		Total time spent by all maps in occupied slots (ms)=5643560
+		Total time spent by all reduces in occupied slots (ms)=1635672
+		Total time spent by all map tasks (ms)=1410890
+		Total time spent by all reduce tasks (ms)=408918
+		Total vcore-milliseconds taken by all map tasks=1410890
+		Total vcore-milliseconds taken by all reduce tasks=408918
+		Total megabyte-milliseconds taken by all map tasks=5779005440
+		Total megabyte-milliseconds taken by all reduce tasks=1674928128
+	Map-Reduce Framework
+		Map input records=14236260
+		Map output records=14235932
+		Map output bytes=4315896627
+		Map output materialized bytes=4372578905
+		Input split bytes=5904
+		Combine input records=0
+		Combine output records=0
+		Reduce input groups=13787725
+		Reduce shuffle bytes=4372578905
+		Reduce input records=14235932
+		Reduce output records=13787725
+		Spilled Records=28471864
+		Shuffled Maps =1152
+		Failed Shuffles=0
+		Merged Map outputs=1152
+		GC time elapsed (ms)=11318
+		CPU time spent (ms)=826340
+		Physical memory (bytes) snapshot=47593885696
+		Virtual memory (bytes) snapshot=358731317248
+		Total committed heap usage (bytes)=71197261824
+		Peak Map Physical memory (bytes)=822460416
+		Peak Map Virtual memory (bytes)=5093515264
+		Peak Reduce Physical memory (bytes)=715120640
+		Peak Reduce Virtual memory (bytes)=5109600256
+	NYPD Cleaning
+		changed: priority uppercased=14235932
+		dropped: duplicate event ID=448207
+		dropped: no valid borough=304
+		rows passed to reducer=14235932
+		rows read=14236236
+		rows written=13787725
+		skipped: header lines=24
+	NYPD Rows per month
+		2023-01=627030
+		2023-02=562590
+		2023-03=617148
+		2023-04=557178
+		2023-05=598967
+		2023-06=557010
+		2023-07=555754
+		2023-08=539607
+		2023-09=532920
+		2023-10=578278
+		2023-11=542030
+		2023-12=547400
+		2024-01=561741
+		2024-02=552547
+		2024-03=636552
+		2024-04=583547
+		2024-05=608754
+		2024-06=588926
+		2024-07=582781
+		2024-08=582912
+		2024-09=568578
+		2024-10=612378
+		2024-11=553978
+		2024-12=539119
+	Shuffle Errors
+		BAD_ID=0
+		CONNECTION=0
+		IO_ERROR=0
+		WRONG_LENGTH=0
+		WRONG_MAP=0
+		WRONG_REDUCE=0
+	File Input Format Counters 
+		Bytes Read=5126553035
+	File Output Format Counters 
+		Bytes Written=522473353
+2026-12-08 17:54:29,207 INFO streaming.StreamJob: Output directory: /user/sam9907_nyu_edu/nypd_cfs_clean
+Found 25 items
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu          0 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/_SUCCESS
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     24.7 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_01.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     22.2 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_02.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     24.5 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_03.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     22.2 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_04.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     23.9 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_05.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     22.3 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_06.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     22.3 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_07.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     21.6 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_08.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     21.3 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_09.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     23.1 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_10.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     21.6 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_11.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     21.9 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2023_12.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     18.3 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_01.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     17.8 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_02.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     20.4 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_03.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     18.9 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_04.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     19.8 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_05.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     19.2 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_06.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     19.0 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_07.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     19.0 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_08.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     18.5 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_09.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     19.9 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_10.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     18.1 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_11.csv.gz
+-rw-r--r--   1 sam9907_nyu_edu sam9907_nyu_edu     17.6 M 2026-12-08 17:54 /user/sam9907_nyu_edu/nypd_cfs_clean/cfs_clean_2024_12.csv.gz
+
+== Cleaning job counters ==
+	NYPD Cleaning
+		changed: priority uppercased=14235932
+		dropped: duplicate event ID=448207
+		dropped: no valid borough=304
+		rows passed to reducer=14235932
+		rows read=14236236
+		rows written=13787725
+		skipped: header lines=24
+	NYPD Rows per month
+		2023-01=627030
+		2023-02=562590
+		2023-03=617148
+		2023-04=557178
+		2023-05=598967
+		2023-06=557010
+		2023-07=555754
+		2023-08=539607
+		2023-09=532920
+		2023-10=578278
+		2023-11=542030
+		2023-12=547400
+		2024-01=561741
+		2024-02=552547
+		2024-03=636552
+		2024-04=583547
+		2024-05=608754
+		2024-06=588926
+		2024-07=582781
+		2024-08=582912
+		2024-09=568578
+		2024-10=612378
+		2024-11=553978
+		2024-12=539119
+
+== Output size ==
+498.3 M  498.3 M  /user/sam9907_nyu_edu/nypd_cfs_clean
+
+== First 5 cleaned rows ==
+91250746,2023-01-01 00:00:12,2023-01-01 00:00:00,2023-01-01,0,Sunday,2023-01,MANHATTAN,5,PATROL BORO MAN SOUTH,68Q1,SEE COMPLAINANT: OTHER/INSIDE,NON CIP,0,2023-01-01 00:00:12,2023-01-01 00:00:16,,2023-01-01 02:06:53,40.716344152000033,-74.001253192999968
+91250747,2023-01-01 00:00:15,2023-01-01 00:00:00,2023-01-01,0,Sunday,2023-01,MANHATTAN,14,PATROL BORO MAN SOUTH,10Y3,INVESTIGATE/POSSIBLE CRIME: SERIOUS/OTHER,NON CIP,0,2023-01-01 00:00:15,2023-01-01 02:34:21,,2023-01-01 03:20:26,40.757317199000056,-73.987880559999951
+91250748,2023-01-01 00:00:40,2023-01-01 00:00:00,2023-01-01,0,Sunday,2023-01,BRONX,41,PATROL BORO BRONX,75S,STATION INSPECTION BY TRANSIT BUREAU PERSONNEL,NON CIP,1,2023-01-01 00:00:40,2023-01-01 00:00:40,2023-01-01 00:00:40,2023-01-01 00:24:04,40.825471963000041,-73.892940736999947
+91250749,2023-01-01 00:00:42,2023-01-01 00:00:00,2023-01-01,0,Sunday,2023-01,MANHATTAN,24,PATROL BORO MAN NORTH,50P1,DISORDERLY: PERSON/INSIDE,NON CIP,0,2023-01-01 00:00:42,2023-01-01 00:09:54,2023-01-01 00:15:54,2023-01-01 00:17:38,40.793718040000044,-73.972611609999944
+91250750,2023-01-01 00:00:58,2023-01-01 00:00:00,2023-01-01,0,Sunday,2023-01,BROOKLYN,94,PATROL BORO BKLYN NORTH,10Y3,INVESTIGATE/POSSIBLE CRIME: SERIOUS/OTHER,NON CIP,0,2023-01-01 00:00:58,2023-01-01 00:05:15,,2023-01-01 00:45:57,40.721463840000069,-73.958355147999953

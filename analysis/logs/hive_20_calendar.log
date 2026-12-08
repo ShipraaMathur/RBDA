@@ -1,0 +1,63 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/lib/tez/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/lib/hadoop/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/lib/tez/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/lib/hadoop/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+Hive Session ID = 24730748-edda-4399-b6d1-7f52356ff5fd
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: true
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by org.apache.hadoop.hive.common.StringInternUtils (file:/usr/lib/hive/lib/hive-common-3.1.3.jar) to field java.net.URI.string
+WARNING: Please consider reporting this to the maintainers of org.apache.hadoop.hive.common.StringInternUtils
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+Hive Session ID = e792cea2-dfa6-4f8e-a4cb-429527e10c52
+OK
+Time taken: 2.4 seconds
+OK
+Time taken: 0.266 seconds
+OK
+Time taken: 0.976 seconds
+Warning: Map Join MAPJOIN[27][bigTable=?] in task 'Map 1' is a cross product
+Query ID = sam9907_nyu_edu_20261208194711_aeef3e7d-394b-41bc-b9f8-e845e356a5fc
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14823)
+
+Loading data to table rbda_sam9907_nyu_edu.dim_hour
+OK
+Time taken: 27.495 seconds
+OK
+Time taken: 0.244 seconds
+OK
+Time taken: 0.762 seconds
+Warning: Map Join MAPJOIN[14][bigTable=d] in task 'Map 2' is a cross product
+Query ID = sam9907_nyu_edu_20261208194740_e5525ecb-dac2-480d-9287-5bd63476b630
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14823)
+
+Loading data to table rbda_sam9907_nyu_edu.dim_borough_hour
+OK
+Time taken: 8.475 seconds
+Query ID = sam9907_nyu_edu_20261208194748_30b42a52-6d03-4150-90ee-520de472f6d9
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14823)
+
+OK
+dim_hour rows (expect 17542)	17542
+Time taken: 1.403 seconds, Fetched: 1 row(s)
+Query ID = sam9907_nyu_edu_20261208194750_e527ec28-f471-41a7-a699-946b11348ff2
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14823)
+
+OK
+dim_borough_hour rows (expect 87710)	87710
+Time taken: 1.178 seconds, Fetched: 1 row(s)

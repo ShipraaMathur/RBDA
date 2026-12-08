@@ -1,0 +1,83 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/lib/tez/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/lib/hadoop/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/lib/tez/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/lib/hadoop/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+Hive Session ID = 06a07ab2-2de6-4f93-82ea-26e33d594633
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: true
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by org.apache.hadoop.hive.common.StringInternUtils (file:/usr/lib/hive/lib/hive-common-3.1.3.jar) to field java.net.URI.string
+WARNING: Please consider reporting this to the maintainers of org.apache.hadoop.hive.common.StringInternUtils
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+Hive Session ID = 7efcdf64-c344-4437-ab57-14fd2e3e60cb
+OK
+Time taken: 1.896 seconds
+OK
+Time taken: 0.27 seconds
+OK
+Time taken: 1.481 seconds
+Query ID = sam9907_nyu_edu_20261208195052_cf6dddb0-7255-498e-b3d5-61aabf36d77f
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14829)
+
+Loading data to table rbda_sam9907_nyu_edu.weather_station_hour
+OK
+Time taken: 50.981 seconds
+OK
+Time taken: 0.246 seconds
+OK
+Time taken: 0.992 seconds
+Query ID = sam9907_nyu_edu_20261208195144_f18aa98a-113f-429e-b647-2868e25be2c2
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14829)
+
+Loading data to table rbda_sam9907_nyu_edu.weather_city_hour
+OK
+Time taken: 16.245 seconds
+OK
+Time taken: 0.26 seconds
+OK
+Time taken: 0.759 seconds
+Query ID = sam9907_nyu_edu_20261208195201_d4bc419d-790a-4d23-8f53-2842f2d8a132
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14829)
+
+Loading data to table rbda_sam9907_nyu_edu.weather_borough_hour
+OK
+Time taken: 20.478 seconds
+Query ID = sam9907_nyu_edu_20261208195222_c3d2f7ca-732b-46d3-a7bd-8b2cdc49cc37
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14829)
+
+OK
+normal	75084	14.3	0.0
+rainy	9072	13.0	1.29
+very_hot	2021	31.5	0.0
+snowy	877	0.8	0.41
+very_cold	631	-7.4	0.0
+missing	25	NULL	NULL
+Time taken: 2.032 seconds, Fetched: 6 row(s)
+Query ID = sam9907_nyu_edu_20261208195224_11c3838e-94ef-4a24-bf89-ca9141be28a8
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14829)
+
+OK
+station	station	86056
+station	city	1423
+station	none	118
+city	city	60
+city	station	28
+none	none	25
+Time taken: 1.387 seconds, Fetched: 6 row(s)

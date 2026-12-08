@@ -1,0 +1,81 @@
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/lib/tez/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/lib/hadoop/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+SLF4J: Class path contains multiple SLF4J bindings.
+SLF4J: Found binding in [jar:file:/usr/lib/tez/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: Found binding in [jar:file:/usr/lib/hadoop/lib/slf4j-reload4j-1.7.36.jar!/org/slf4j/impl/StaticLoggerBinder.class]
+SLF4J: See http://www.slf4j.org/codes.html#multiple_bindings for an explanation.
+SLF4J: Actual binding is of type [org.slf4j.impl.Reload4jLoggerFactory]
+Hive Session ID = 72da685a-0121-4a1b-81bb-a27d49e64698
+
+Logging initialized using configuration in file:/etc/hive/conf.dist/hive-log4j2.properties Async: true
+WARNING: An illegal reflective access operation has occurred
+WARNING: Illegal reflective access by org.apache.hadoop.hive.common.StringInternUtils (file:/usr/lib/hive/lib/hive-common-3.1.3.jar) to field java.net.URI.string
+WARNING: Please consider reporting this to the maintainers of org.apache.hadoop.hive.common.StringInternUtils
+WARNING: Use --illegal-access=warn to enable warnings of further illegal reflective access operations
+WARNING: All illegal access operations will be denied in a future release
+Hive Session ID = 6f9a72f9-f466-4610-ac9f-2e5f9f21131b
+OK
+Time taken: 2.409 seconds
+OK
+Time taken: 0.269 seconds
+OK
+Time taken: 0.98 seconds
+Query ID = sam9907_nyu_edu_20261208194804_0d6a397d-f217-45a9-988a-c3ea7b7e7cef
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14825)
+
+Loading data to table rbda_sam9907_nyu_edu.citibike_borough_hour
+OK
+Time taken: 24.737 seconds
+OK
+Time taken: 0.246 seconds
+OK
+Time taken: 1.229 seconds
+Query ID = sam9907_nyu_edu_20261208194830_d29ea9e2-90be-4609-9541-6e64c54099f1
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14825)
+
+Loading data to table rbda_sam9907_nyu_edu.nypd_borough_hour
+OK
+Time taken: 58.76 seconds
+OK
+Time taken: 0.485 seconds
+OK
+Time taken: 1.017 seconds
+Query ID = sam9907_nyu_edu_20261208194930_2b222f84-c335-4dca-8308-962867e0b9a2
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14825)
+
+Loading data to table rbda_sam9907_nyu_edu.mta_borough_hour
+OK
+Time taken: 62.995 seconds
+Query ID = sam9907_nyu_edu_20261208195033_62d48914-a89a-445f-b9bc-165f0695b071
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14825)
+
+OK
+citibike_borough_hour	70164	79321011
+Time taken: 1.297 seconds, Fetched: 1 row(s)
+Query ID = sam9907_nyu_edu_20261208195035_f6cd3450-3844-45ae-ba11-ef6ffa83613f
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14825)
+
+OK
+nypd_borough_hour	87710	13787725
+Time taken: 2.077 seconds, Fetched: 1 row(s)
+Query ID = sam9907_nyu_edu_20261208195037_e38ebeaa-2287-4e78-8f4d-29596281f93b
+Total jobs = 1
+Launching Job 1 out of 1
+Status: Running (Executing on YARN cluster with App id application_1788279331828_14825)
+
+OK
+mta_borough_hour	87710	2374859865
+Time taken: 1.583 seconds, Fetched: 1 row(s)
