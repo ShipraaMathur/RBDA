@@ -119,8 +119,14 @@ hive_query_tsv() {
 }
 
 # Run a Trino query file and write tab-separated text with a header.
+# The trino command on NYU Dataproc always uses a schema named after the login
+# and ignores --schema, so the analysis table is written out in full
+# (catalog.database.table) in a copy of the query before it is sent.
 trino_query_tsv() {
   local file="$1" out="$2"
-  $TRINO_CMD --server "$TRINO_SERVER" --catalog "$TRINO_CATALOG" --schema "$HIVE_DB" \
-    --user "$(whoami)" --output-format TSV_HEADER --file "$file" > "$out"
+  local qualified="$WORK_DIR/$(basename "$file" .sql).trino.sql"
+  sed -E "s/(^|[^a-z_.])borough_hour_analysis([^a-z_]|\$)/\1$TRINO_CATALOG.$HIVE_DB.borough_hour_analysis\2/g" \
+    "$file" > "$qualified"
+  $TRINO_CMD --server "$TRINO_SERVER" --catalog "$TRINO_CATALOG" \
+    --user "$(whoami)" --output-format TSV_HEADER --file "$qualified" > "$out"
 }
