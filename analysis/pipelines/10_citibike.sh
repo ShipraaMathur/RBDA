@@ -39,6 +39,11 @@ else
   log "Citi Bike raw data already in HDFS ($raw_files CSV files)"
 fi
 
+if [ "${DOWNLOAD_ONLY:-0}" = "1" ]; then
+  log "Citi Bike raw data is ready (DOWNLOAD_ONLY=1, so no MapReduce jobs were run)"
+  exit 0
+fi
+
 # 2. Profile
 if [ "$RUN_PROFILE" = "1" ]; then
   log "Profiling Citi Bike trips"

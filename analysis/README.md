@@ -14,6 +14,7 @@ The dataset folders (`citibike-analytics/`, `weather-data/`, `nyc-911-data/`,
 analysis/
 ├── env.sh                    all paths and settings (override any with export)
 ├── run_all.sh                runs every step below in order
+├── download_data.sh          only downloads the raw data into HDFS (no jobs)
 ├── pipelines/
 │   ├── 00_check_cluster.sh   pre-flight checks (disk, tools, network, HDFS)
 │   ├── 10_citibike.sh        Citi Bike: download, ingest, profile, clean
@@ -49,7 +50,17 @@ analysis/
    bash analysis/pipelines/00_check_cluster.sh
    ```
 
-3. Run everything. The downloads and jobs take several hours, so run it in
+3. Optionally, download first. `download_data.sh` fetches the raw data for
+   all four datasets in parallel and loads it into HDFS without running any
+   jobs. Each dataset has its own log, `analysis/logs/download_<dataset>.log`.
+
+   ```bash
+   nohup bash analysis/download_data.sh > analysis/logs/download.log 2>&1 &
+   bash analysis/download_data.sh weather nypd     # or only some datasets
+   ```
+
+4. Run everything. Downloads already finished are skipped. The jobs take
+   several hours, so run it in
    the background (or inside `tmux`) and follow the log:
 
    ```bash
@@ -64,7 +75,7 @@ analysis/
    bash analysis/run_all.sh nypd          # steps: check citibike weather nypd mta hive queries
    ```
 
-4. Read the results in `analysis/results/`, copy them to a laptop with
+5. Read the results in `analysis/results/`, copy them to a laptop with
    `gcloud compute scp` or the SSH page download button, and commit them.
 
 ### Reusing data a teammate already processed

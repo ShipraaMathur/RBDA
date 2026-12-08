@@ -95,6 +95,11 @@ else
   log "NYPD raw data already in HDFS (24 files)"
 fi
 
+if [ "${DOWNLOAD_ONLY:-0}" = "1" ]; then
+  log "NYPD raw data is ready (DOWNLOAD_ONLY=1, so no MapReduce jobs were run)"
+  exit 0
+fi
+
 # 2. Copy the job files and point the run scripts at the paths in env.sh
 work="$WORK_DIR/nypd"
 rm -rf "$work"; mkdir -p "$work/profiling" "$work/cleaning"

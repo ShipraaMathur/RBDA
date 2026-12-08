@@ -27,7 +27,6 @@ if hdfs_done "$MTA_CLEAN" && [ "$FORCE" != "1" ]; then
   exit 0
 fi
 
-ensure_jdk17_and_maven
 cd "$src" || exit 1
 mkdir -p data
 
@@ -61,10 +60,35 @@ if [ -d data ] && ls data/mta_*.csv >/dev/null 2>&1; then
   fi
 fi
 
+if [ "${DOWNLOAD_ONLY:-0}" = "1" ]; then
+  log "MTA raw data is ready (DOWNLOAD_ONLY=1, so no MapReduce jobs were run)"
+  exit 0
+fi
+
 # 3. The owner's MapReduce pipeline (scripts/pipeline.sh without the ingest step)
+ensure_jdk17_and_maven
+cd "$src" || exit 1
+
+# In local mode Hadoop stages every job under /tmp/hadoop/mapred/staging
+# unless mapreduce.jobtracker.staging.root.dir is set (MAPREDUCE-6909). On the
+# shared master node another user may own that folder, and the job then fails
+# with "chmod: cannot access .../.staging". The owner's scripts are copied
+# into analysis/work/mta_scripts with only two changes: they cd into mta-data
+# by absolute path, and they pass a staging folder owned by the current user.
+mscripts="$WORK_DIR/mta_scripts"
+staging="/tmp/hadoop-$(whoami)/mapred/staging"
+mkdir -p "$staging"
+rm -rf "$mscripts"; mkdir -p "$mscripts"
+for name in profile project aggregate clean validate quality; do
+  sed -e "s#cd \"\$(dirname \"\$0\")/..\"#cd \"$src\"#" \
+      -e "s#-D fs.defaultFS=file:///#-D fs.defaultFS=file:/// -D mapreduce.jobtracker.staging.root.dir=$staging#" \
+      "$src/scripts/$name.sh" > "$mscripts/$name.sh"
+  grep -q "staging.root.dir=$staging" "$mscripts/$name.sh" && grep -q "^cd \"$src\"" "$mscripts/$name.sh" \
+    || die "could not prepare $mscripts/$name.sh"
+done
 if [ "$RUN_PROFILE" = "1" ] && [ ! -f out/ridership/summary/_SUCCESS ] && ls data/mta_*.csv >/dev/null 2>&1; then
   log "Profiling raw ridership (scripts/profile.sh)"
-  scripts/profile.sh data ridership 20 2>&1 | tee "$LOG_DIR/mta_profile.log" || die "MTA profiling failed"
+  bash "$mscripts/profile.sh" data ridership 20 2>&1 | tee "$LOG_DIR/mta_profile.log" || die "MTA profiling failed"
 fi
 if ! step_done data_projected && ! step_done data_hourly; then
   if ! ls data/mta_*.csv >/dev/null 2>&1; then
@@ -72,22 +96,22 @@ if ! step_done data_projected && ! step_done data_hourly; then
     hdfs dfs -get -f "$MTA_RAW"/mta_*.csv data/ || die "raw MTA files not found locally or in HDFS"
   fi
   log "Projecting to 8 columns (scripts/project.sh)"
-  scripts/project.sh data data_projected 2>&1 | tee "$LOG_DIR/mta_project.log" || die "project step failed"
+  bash "$mscripts/project.sh" data data_projected 2>&1 | tee "$LOG_DIR/mta_project.log" || die "project step failed"
 fi
 if ! step_done data_hourly; then
   log "Aggregating to one row per station per hour (scripts/aggregate.sh)"
-  scripts/aggregate.sh data_projected data_hourly 2>&1 | tee "$LOG_DIR/mta_aggregate.log" || die "aggregate step failed"
+  bash "$mscripts/aggregate.sh" data_projected data_hourly 2>&1 | tee "$LOG_DIR/mta_aggregate.log" || die "aggregate step failed"
 fi
 if [ "$CLEAN_LOCAL" = "1" ]; then
   rm -rf data_projected
   hdfs_count_files "$MTA_RAW" '^mta_[0-9]{4}-[0-9]{2}\.csv$' | grep -qx 24 && rm -f data/mta_*.csv
 fi
 log "Cleaning (scripts/clean.sh)"
-scripts/clean.sh data_hourly data_clean 2>&1 | tee "$LOG_DIR/mta_clean.log" || die "clean step failed"
+bash "$mscripts/clean.sh" data_hourly data_clean 2>&1 | tee "$LOG_DIR/mta_clean.log" || die "clean step failed"
 log "Validating (scripts/validate.sh)"
-scripts/validate.sh data_clean data_valid 2>&1 | tee "$LOG_DIR/mta_validate.log" || die "validate step failed"
+bash "$mscripts/validate.sh" data_clean data_valid 2>&1 | tee "$LOG_DIR/mta_validate.log" || die "validate step failed"
 log "Checking duplicates and missing hours (scripts/quality.sh)"
-scripts/quality.sh data_valid data_quality 2>&1 | tee "$LOG_DIR/mta_quality.log" || die "quality step failed"
+bash "$mscripts/quality.sh" data_valid data_quality 2>&1 | tee "$LOG_DIR/mta_quality.log" || die "quality step failed"
 cp data_quality/report.txt "$LOG_DIR/mta_quality_report.txt" 2>/dev/null
 
 # 4. Cleaned station x hour table into HDFS

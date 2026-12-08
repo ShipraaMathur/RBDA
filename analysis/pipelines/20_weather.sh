@@ -47,6 +47,11 @@ else
   log "Weather raw data already in HDFS ($in_hdfs files)"
 fi
 
+if [ "${DOWNLOAD_ONLY:-0}" = "1" ]; then
+  log "Weather raw data is ready (DOWNLOAD_ONLY=1, so no MapReduce jobs were run)"
+  exit 0
+fi
+
 # 3. Profile (script 06 refuses to overwrite, so an old result is removed first)
 if [ "$RUN_PROFILE" = "1" ]; then
   if hdfs_done "$hdfs_profile" && [ "$FORCE" != "1" ]; then
