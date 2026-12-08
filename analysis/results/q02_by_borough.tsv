@@ -1,0 +1,26 @@
+borough_code	borough_name	weather_category	category_order	borough_hours	citibike_pct	subway_pct	calls_total_pct	calls_public_pct	calls_medical_pct	calls_vehicle_accident_pct
+BK	Brooklyn	normal	0	15318	0.0	0.0	0.0	0.0	0.0	0.0
+BK	Brooklyn	rainy	1	1747	-46.0	-6.0	-1.8	-3.9	-1.5	10.2
+BK	Brooklyn	snowy	2	171	-43.0	-7.1	-3.9	-6.2	-3.3	1.1
+BK	Brooklyn	very_hot	3	168	-1.7	-1.0	0.8	1.3	6.3	8.5
+BK	Brooklyn	very_cold	4	133	-52.3	-9.7	1.1	-2.1	-2.5	7.1
+BX	Bronx	normal	0	15005	0.0	0.0	0.0	0.0	0.0	0.0
+BX	Bronx	rainy	1	1824	-41.7	-5.6	-1.9	-3.6	-2.0	6.1
+BX	Bronx	snowy	2	192	-40.0	-6.5	-4.1	-5.9	-5.5	-0.4
+BX	Bronx	very_hot	3	405	-0.3	-3.1	1.4	2.4	8.6	7.0
+BX	Bronx	very_cold	4	111	-52.2	-10.7	0.1	-1.0	-4.0	1.4
+MN	Manhattan	normal	0	15277	0.0	0.0	0.0	0.0	0.0	0.0
+MN	Manhattan	rainy	1	1658	-52.1	-2.4	-1.5	-3.4	-1.0	14.3
+MN	Manhattan	snowy	2	124	-52.7	-7.3	-3.4	-7.3	-6.5	-5.2
+MN	Manhattan	very_hot	3	340	-2.0	0.0	1.3	1.8	9.9	8.5
+MN	Manhattan	very_cold	4	138	-46.9	-6.7	-1.6	-3.0	-2.7	3.1
+QN	Queens	normal	0	15005	0.0	0.0	0.0	0.0	0.0	0.0
+QN	Queens	rainy	1	1824	-46.4	-5.0	-1.9	-2.9	-3.3	8.7
+QN	Queens	snowy	2	192	-41.7	-6.7	-3.1	-4.1	-2.6	10.7
+QN	Queens	very_hot	3	405	-3.2	-1.9	0.7	0.8	4.1	4.6
+QN	Queens	very_cold	4	111	-48.1	-9.9	1.8	3.4	-6.7	4.4
+SI	Staten Island	normal	0	14479	NULL	0.0	0.0	0.0	0.0	0.0
+SI	Staten Island	rainy	1	2018	NULL	-5.2	-2.1	-3.6	-5.9	10.4
+SI	Staten Island	snowy	2	198	NULL	-8.2	-4.1	-7.3	-8.1	17.7
+SI	Staten Island	very_hot	3	695	NULL	-0.8	2.2	1.9	12.6	1.3
+SI	Staten Island	very_cold	4	138	NULL	-10.5	2.5	2.8	0.9	-0.2
