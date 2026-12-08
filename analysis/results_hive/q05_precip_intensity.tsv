@@ -1,0 +1,8 @@
+weather_category	precip_intensity	intensity_order	borough_hours	avg_precip_mm	citibike_pct	subway_pct	calls_public_pct	calls_vehicle_accident_pct
+rainy	none	0	3152	0.0	-31.4	-2.0	-2.0	2.6
+rainy	light	1	4557	0.81	-52.4	-4.0	-4.5	10.3
+rainy	moderate	2	1081	4.13	-72.7	-5.4	-4.0	23.4
+rainy	heavy	3	281	12.64	-76.7	-15.1	-0.6	24.0
+snowy	none	0	462	0.0	-37.3	-3.0	-3.3	-0.6
+snowy	light	1	399	0.77	-58.0	-9.3	-8.9	11.7
+snowy	moderate	2	16	3.02	-83.1	-40.1	-13.9	10.5

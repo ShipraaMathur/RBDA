@@ -1,0 +1,7 @@
+measure	measure_order	borough_hours	temp_raw	precip_raw	temp_vs_baseline	precip_vs_baseline	rain_vs_baseline	snow_vs_baseline
+citibike_trips	1	70148	0.246	-0.065	0.206	-0.328	-0.471	-0.138
+subway_ridership	2	87676	0.05	-0.015	0.027	-0.077	-0.083	-0.018
+calls_total	3	87676	0.032	-0.008	0.024	-0.005	-0.028	-0.026
+calls_public	4	87676	0.132	-0.01	0.048	0.004	-0.043	-0.03
+calls_medical	5	87667	0.12	-0.012	0.039	-0.004	-0.008	-0.008
+calls_vehicle_accident	6	87536	0.13	0.024	-0.003	0.062	0.079	0.03

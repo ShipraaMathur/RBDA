@@ -1,5 +1,5 @@
 weather_category	category_order	borough_hours	avg_temp_c	avg_precip_mm	citibike_avg	citibike_pct	citibike_member_pct	citibike_casual_pct	subway_avg	subway_pct	calls_total_avg	calls_total_pct	calls_public_pct	calls_urgent_pct	calls_medical_pct	calls_vehicle_accident_pct	calls_outdoor_pct
-normal	0	75084	14.3	0.0	1196.0	0.0	0.0	0.0	27560.6	0.0	158.89	0.0	0.0	0.0	0.0	0.0	0.0
+normal	0	75084	14.3	0.0	1196.0	0.0	-0.0	-0.0	27560.6	-0.0	158.89	-0.0	-0.0	0.0	-0.0	-0.0	-0.0
 rainy	1	9071	13.0	1.29	545.5	-49.7	-47.0	-60.7	23620.6	-3.9	148.75	-1.8	-3.5	-8.4	-2.0	9.6	-19.5
 snowy	2	877	0.8	0.41	290.3	-48.1	-46.7	-58.4	19898.9	-7.0	138.71	-3.7	-5.9	-9.5	-4.6	4.4	-21.4
 very_hot	3	2013	31.5	0.0	1987.2	-2.0	-1.8	-2.3	30422.0	-0.6	144.71	1.2	1.6	-0.4	8.0	6.1	0.0
