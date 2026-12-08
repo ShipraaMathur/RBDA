@@ -66,6 +66,7 @@ The `analysis/` folder runs the whole project from a fresh clone on the Dataproc
 | MTA | `pipelines/40_mta.sh` | Download, ingest and the six MapReduce jobs in `mta-data/` |
 | Hive | `run_hive.sh` | Builds the borough x hour analysis tables (`hive/*.sql`) |
 | Queries | `run_queries.sh` | Runs the analysis queries in Trino (or Hive) and saves results to `analysis/results/` |
+| Figures | `make_figures.py` | Draws the report figures from the results into `analysis/figures/` (`python3 analysis/make_figures.py`, needs matplotlib) |
 | All | `run_all.sh` | Runs every step in order, skipping work that is already finished |
 
 ### Integration method
@@ -126,6 +127,7 @@ Progress is logged to `analysis/logs/run_all.log`. Rerunning the same command af
 - [x] Profiling and cleaning with MapReduce for Citi Bike, weather, NYPD and MTA
 - [x] Analysis pipeline (`analysis/`): Hive model, baselines, Trino queries
 - [x] Hive tables and query results from the full data (Trino and Hive agree)
+- [x] Report figures (`analysis/figures/`)
 - [ ] Tableau dashboard
 - [ ] Taxi dataset
 - [ ] Final report
@@ -161,6 +163,10 @@ Every percentage below compares an hour with normal-weather hours in the same bo
 - **The subway is resilient.** Ridership falls by only 4% in rain and 7% to 8% in snow and cold, so most subway trips are made regardless of the weather.
 - **Total 911 volume hardly changes, but its mix does.** Rain, snow and cold cut calls about outdoor incidents by about 20% and raise vehicle accident calls. Very hot hours raise medical (ambulance) calls by 8.0%.
 
+![Change in Citi Bike, subway and public 911 calls by weather category](analysis/figures/fig1_weather_effects.png)
+
+![Change in each kind of 911 call by weather category](analysis/figures/fig2_911_call_mix.png)
+
 ### Precipitation intensity (`q05`)
 
 | Rain intensity | Borough-hours | Citi Bike | Subway | Vehicle accidents |
@@ -172,9 +178,15 @@ Every percentage below compares an hour with normal-weather hours in the same bo
 
 The effect grows with intensity: heavier rain removes more bike trips, starts to reduce subway use, and more than doubles the rise in vehicle accident calls.
 
+![Change in Citi Bike, subway and vehicle accident calls by rain intensity](analysis/figures/fig3_rain_intensity.png)
+
+![Daily precipitation against the daily change in Citi Bike trips](analysis/figures/fig4_daily_rain_citibike.png)
+
 ### Temperature (`q06`, dry hours only)
 
 Citi Bike trips fall steadily as it gets colder: -4.3% at 5 to 10 C, -8.7% at 0 to 5 C, -22.6% at -5 to 0 C and about -50% below -10 C. Between 10 C and 30 C ridership is at or slightly above the baseline. Medical calls are flat until 30 C and rise by 8.1% in the 30 to 35 C band.
+
+![Change in Citi Bike trips and medical calls by temperature band](analysis/figures/fig5_temperature.png)
 
 ### Mode shift (`q07`)
 
@@ -187,11 +199,17 @@ Citi Bike trips fall steadily as it gets colder: -4.3% at 5 to 10 C, -8.7% at 0 
 
 In rain, the ratio of bike trips to subway entries falls to 49% to 62% of its expected value in every borough. Riders move away from bikes far more than from the subway. Whether some of them switch to taxis cannot be tested until the taxi data is added.
 
+![Citi Bike trips per 1,000 subway entries in rainy hours, actual against expected](analysis/figures/fig6_mode_shift.png)
+
 ### Borough, time of day and season (`q02`, `q03`, `q04`)
 
 - **Borough.** Citi Bike in Manhattan is the most rain-sensitive (-52.1%) and in the Bronx the least (-41.7%). Manhattan subway ridership barely moves in rain (-2.4%), while the Bronx and Staten Island drop most in cold (-10.7% and -10.5%). The rise in medical calls during heat is largest on Staten Island (+12.6%) and in Manhattan (+9.9%), and the rise in vehicle accidents during rain is largest in Manhattan (+14.3%).
 - **Time of day.** Commuting trips are the least weather-sensitive: in rain, weekday morning peak Citi Bike trips fall by 41.2%, against 61.5% for weekend and holiday middays. Subway ridership falls by 2% to 4% on weekdays in rain, against 7% to 10% on weekends and holidays.
 - **Season.** Rain reduces Citi Bike most in the fall (-58.0%) and spring (-53.4%) and least in summer (-39.6%). The few very hot spring hours (84) show 18.8% more Citi Bike trips than normal, which suggests that unusually warm spring days draw riders out.
+
+![Change in Citi Bike and subway use by borough and weather category](analysis/figures/fig7_boroughs.png)
+
+![Change in Citi Bike and subway use in rain by time of day, weekday against weekend](analysis/figures/fig8_rain_time_of_day.png)
 
 ### Correlations (`q08`)
 
