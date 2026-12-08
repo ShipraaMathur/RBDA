@@ -96,7 +96,7 @@ The `analysis/` folder runs the whole project from a fresh clone on the Dataproc
 
 ### Validation
 
-The HiveQL and the analysis queries were run end to end on two years of synthetic data in the exact formats of the four cleaned datasets, with known weather effects built in. Every borough-hour received the expected weather category, all dataset totals reconciled, and the measured effects matched the built-in ones (for example, a Citi Bike change of -39.8% in rain against a built-in -40%). The pipeline scripts were also tested against the owners' scripts with stand-in Hadoop, Hive and Trino commands.
+The HiveQL and the analysis queries were run end to end on two years of synthetic data in the exact formats of the four cleaned datasets, with known weather effects built in. Every borough-hour received the expected weather category, all dataset totals reconciled, and the measured effects matched the built-in ones (for example, a Citi Bike change of -39.8% in rain against a built-in -40%). The pipeline scripts were also tested against the owners' scripts with stand-in Hadoop, Hive and Trino commands. On the full data, the totals in the joined table match each owner's cleaned output exactly (79,321,011 Citi Bike trips in the four boroughs it serves, 13,787,725 calls and 2,374,859,865 subway entries), and the analysis queries return the same results in Trino and in Hive.
 
 ## Running on NYU Dataproc
 
@@ -118,27 +118,101 @@ Progress is logged to `analysis/logs/run_all.log`. Rerunning the same command af
 | MTA jobs could not be built | They need Java 17 and Maven 3.9; the cluster has Java 11 and Maven 3.8.7, whose default compiler plugin ignores the Java 17 setting | JDK 17 and Maven 3.9.9 are installed into `analysis/tools/` for the MTA step only |
 | MTA jobs failed with `chmod: cannot access .../.staging` | Hadoop local mode stages every user's jobs under `/tmp/hadoop/mapred/staging` (MAPREDUCE-6909), which another user owned on the shared master node | The MTA scripts run with a per-user staging folder (`mapreduce.jobtracker.staging.root.dir`) |
 | Hive step failed with `ParseException ... extraneous input ';'` | The Hive CLI misreads a double quote inside single quotes when splitting a file into statements | Removed the redundant CSV quote setting, which matches the OpenCSVSerde default |
+| Every Trino query failed with `Table ... does not exist` | The `trino` command on NYU Dataproc always uses a schema named after the login and ignores `--schema` | The query runner writes the table name in full (`hive.rbda_<login>.borough_hour_analysis`) before sending each query |
 
 ## Status
 
 - [x] Raw data for all four datasets in HDFS
 - [x] Profiling and cleaning with MapReduce for Citi Bike, weather, NYPD and MTA
 - [x] Analysis pipeline (`analysis/`): Hive model, baselines, Trino queries
-- [ ] Hive tables and query results from the full data
+- [x] Hive tables and query results from the full data (Trino and Hive agree)
 - [ ] Tableau dashboard
 - [ ] Taxi dataset
 - [ ] Final report
 
 ## Results
 
-To be added after the analysis run. This section will summarize:
+Every percentage below compares an hour with normal-weather hours in the same borough, year, month, day type and hour of day, so it reflects the weather rather than the season, the time of day or the growth of Citi Bike. The result files are in [`analysis/results/`](analysis/results/) (from Trino) and [`analysis/results_hive/`](analysis/results_hive/) (the same queries in Hive, which give identical numbers).
 
-- The change in Citi Bike trips, subway ridership and 911 calls in rainy, snowy, very hot and very cold hours (`q01`)
-- Differences by borough, time of day and season (`q02` to `q04`)
-- Dose-response for precipitation intensity and temperature (`q05`, `q06`)
-- Evidence of a shift between modes (`q07`) and the correlations (`q08`)
-- Notable storm and heat days (`q10`, `q11`)
-- A link to the Tableau dashboard
+### Weather in 2023-2024 (`q00`, `q09`)
+
+| Category | Borough-hours | Share | Average conditions |
+| --- | --- | --- | --- |
+| Normal | 75,084 | 85.6% | 14.3 C |
+| Rainy | 9,072 | 10.3% | 13.0 C, 1.29 mm per hour |
+| Very hot (30 C or above) | 2,021 | 2.3% | 31.5 C |
+| Snowy | 877 | 1.0% | 0.8 C, 0.41 mm per hour |
+| Very cold (-5 C or below) | 631 | 0.7% | -7.4 C |
+| Missing (no reading) | 25 | 0.03% | Excluded |
+
+98% of borough-hours have temperature and precipitation from their own station. Both winters were mild: Central Park recorded snow on 24 days and very cold hours on 12 days, against very hot hours on 66 days. The snowy and very cold results therefore rest on a small number of storms and cold snaps.
+
+### Main effects (`q01`)
+
+| Category | Citi Bike | Subway | All 911 calls | Public 911 calls | Medical calls | Vehicle accidents | Outdoor incidents |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Rainy | **-49.7%** | -3.9% | -1.8% | -3.5% | -2.0% | **+9.6%** | **-19.5%** |
+| Snowy | **-48.1%** | -7.0% | -3.7% | -5.9% | -4.6% | +4.4% | **-21.4%** |
+| Very hot | -2.0% | -0.6% | +1.2% | +1.6% | **+8.0%** | +6.1% | 0.0% |
+| Very cold | **-48.4%** | -8.0% | +0.2% | -1.0% | -3.4% | +4.2% | **-20.2%** |
+
+- **Rain, snow and cold halve Citi Bike use.** Casual riders are more sensitive than members (rain: -60.7% against -47.0%; cold: -65.9% against -45.6%).
+- **Heat barely affects cycling.** Very hot hours show only -2.0% fewer trips, and weekday morning peak trips are slightly up (+3.5%).
+- **The subway is resilient.** Ridership falls by only 4% in rain and 7% to 8% in snow and cold, so most subway trips are made regardless of the weather.
+- **Total 911 volume hardly changes, but its mix does.** Rain, snow and cold cut calls about outdoor incidents by about 20% and raise vehicle accident calls. Very hot hours raise medical (ambulance) calls by 8.0%.
+
+### Precipitation intensity (`q05`)
+
+| Rain intensity | Borough-hours | Citi Bike | Subway | Vehicle accidents |
+| --- | --- | --- | --- | --- |
+| Drizzle (rain code, no measurable amount) | 3,152 | -31.4% | -2.0% | +2.6% |
+| Light (under 2.5 mm per hour) | 4,557 | -52.4% | -4.0% | +10.3% |
+| Moderate (2.5 to 7.6 mm) | 1,081 | -72.7% | -5.4% | +23.4% |
+| Heavy (7.6 mm or more) | 281 | -76.7% | -15.1% | +24.0% |
+
+The effect grows with intensity: heavier rain removes more bike trips, starts to reduce subway use, and more than doubles the rise in vehicle accident calls.
+
+### Temperature (`q06`, dry hours only)
+
+Citi Bike trips fall steadily as it gets colder: -4.3% at 5 to 10 C, -8.7% at 0 to 5 C, -22.6% at -5 to 0 C and about -50% below -10 C. Between 10 C and 30 C ridership is at or slightly above the baseline. Medical calls are flat until 30 C and rise by 8.1% in the 30 to 35 C band.
+
+### Mode shift (`q07`)
+
+| Category | Citi Bike trips per 1,000 subway entries | Expected from the baselines |
+| --- | --- | --- |
+| Rainy | 18.0 | 34.4 |
+| Snowy | 11.3 | 20.3 |
+| Very hot | 42.9 | 43.5 |
+| Very cold | 13.7 | 24.4 |
+
+In rain, the ratio of bike trips to subway entries falls to 49% to 62% of its expected value in every borough. Riders move away from bikes far more than from the subway. Whether some of them switch to taxis cannot be tested until the taxi data is added.
+
+### Borough, time of day and season (`q02`, `q03`, `q04`)
+
+- **Borough.** Citi Bike in Manhattan is the most rain-sensitive (-52.1%) and in the Bronx the least (-41.7%). Manhattan subway ridership barely moves in rain (-2.4%), while the Bronx and Staten Island drop most in cold (-10.7% and -10.5%). The rise in medical calls during heat is largest on Staten Island (+12.6%) and in Manhattan (+9.9%), and the rise in vehicle accidents during rain is largest in Manhattan (+14.3%).
+- **Time of day.** Commuting trips are the least weather-sensitive: in rain, weekday morning peak Citi Bike trips fall by 41.2%, against 61.5% for weekend and holiday middays. Subway ridership falls by 2% to 4% on weekdays in rain, against 7% to 10% on weekends and holidays.
+- **Season.** Rain reduces Citi Bike most in the fall (-58.0%) and spring (-53.4%) and least in summer (-39.6%). The few very hot spring hours (84) show 18.8% more Citi Bike trips than normal, which suggests that unusually warm spring days draw riders out.
+
+### Correlations (`q08`)
+
+Against the baseline, Citi Bike trips correlate with rainy hours at -0.47, with precipitation amount at -0.33 and with temperature at +0.21. All baseline-adjusted correlations for subway ridership and 911 calls are weak (absolute values below 0.1), which matches the small percentage changes above.
+
+### Notable days (`q10`, `q11`)
+
+- The largest weather-driven Citi Bike drops were on rainy days: 29 April 2023 (64.9 mm, -80%), 3 April 2024 (-77%), 23 March 2024 (93.1 mm, -75%) and the September 2023 storms. On 29 September 2023, when 138.8 mm of rain caused flash flooding that disrupted subway service, Citi Bike fell by 65% and the subway by 36%.
+- Some days on the list are holidays rather than weather events (24 and 25 December and Thanksgiving week). Holiday travel differs from the weekend hours they are compared with, and 24 December and the day after Thanksgiving are not federal holidays, so they are compared with ordinary weekdays.
+- The days with the most public 911 calls above the baseline are mostly Fridays and Saturdays without unusual weather. The baselines pool Monday to Friday, and Saturday with Sunday, so day-of-week variation shows up here. It has little effect on the weather comparisons, because each weather category occurs across all days of the week.
+
+### Hypotheses
+
+| Hypothesis | Result |
+| --- | --- |
+| Precipitation reduces Citi Bike activity | **Supported.** About -50% in rain and snow, up to -77% in heavy rain |
+| Precipitation reduces subway activity | **Supported, but the effect is small.** -4% in rain, -15% in heavy rain |
+| Precipitation increases taxi demand | Not yet tested (taxi data not included) |
+| Extreme heat is associated with more 911 calls | **Partly supported.** Total calls +1.2%, but medical calls +8.0% |
+| Extreme cold is associated with more 911 calls | **Not supported.** Total calls +0.2%, public calls -1.0% |
+| Effects vary by borough and time of day | **Supported.** Manhattan cycling and weekend leisure trips are the most weather-sensitive |
 
 ## Limitations
 
