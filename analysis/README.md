@@ -28,6 +28,7 @@ analysis/
 ├── run_queries.sh            runs queries/*.sql, writes results/*.tsv
 ├── queries/                  analysis queries (same SQL runs in Trino and Hive)
 ├── make_figures.py           draws the report figures from results/ (needs matplotlib)
+├── tests/                    known-answer test of the HiveQL and queries (run_tests.sh)
 ├── figures/                  report figures (PNG)
 ├── reference/                boroughs, weather stations, holidays
 ├── results/                  query results from Trino (TSV), committed for the report
