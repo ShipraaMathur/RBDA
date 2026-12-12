@@ -33,7 +33,8 @@ analysis/
 ├── reference/                boroughs, weather stations, holidays
 ├── results/                  query results from Trino (TSV), committed for the report
 ├── results_hive/             the same queries run in Hive, for comparison
-└── logs/                     job logs and summaries from the latest run
+├── tableau/                  Tableau workbook, screenshot and notes on how it is built
+└── logs/                     job logs from the full run on Dataproc (see logs/README.md)
 ```
 
 ## Running it on Dataproc
@@ -137,8 +138,8 @@ Notes:
   count checks. The cleaned table is then copied into HDFS. Peak local disk use
   is about 13 GB. `CLEAN_LOCAL=1` removes each intermediate folder once it is
   no longer needed.
-- **Taxi** data has no owner or pipeline yet, so it is not part of this run.
-  The joined table has room for it: add a `taxi_borough_hour` table in
+- **Taxi** data is not part of this project. The joined table has room for
+  it: add a `taxi_borough_hour` table in
   `hive/30_borough_hour.sql` and join it in `hive/50_analysis_table.sql`.
 
 ## Hive tables
@@ -223,11 +224,12 @@ initiated by officers, that is radio codes not starting with 75),
 cases), `calls_vehicle_accident`, and `calls_outdoor` (call types located
 OUTSIDE). `calls_public` is the closest measure to calls placed by the public.
 
-For Tableau, connect to `q99_tableau_borough_hour.tsv` as a text file. Each
-row carries the weather, the actual counts and the `*_expected` baseline
-values, so any of the charts above can be rebuilt with filters.
+The Tableau dashboard in [`tableau/`](tableau/) is built on
+`q99_tableau_borough_hour.tsv`. Each row carries the weather, the actual
+counts and the `*_expected` baseline values, so any of the charts above can be
+rebuilt with filters.
 
-To run the queries in Hive instead of Trino:
+To run the queries in Hive instead of Trino (the results go to `results_hive/`):
 
 ```bash
 QUERY_ENGINE=hive bash analysis/run_queries.sh
@@ -273,8 +275,8 @@ HOT_C=32 bash analysis/run_hive.sh 40 && bash analysis/run_queries.sh
   dry in another.
 - Subway ridership counts entries only, and the MTA data has no rows for hours
   with zero riders at a station (they count as 0 here).
-- Taxi trips are not included yet, so the hypothesis that rain raises taxi
-  demand cannot be tested with this run.
+- Taxi trips are not included, so the hypothesis that rain raises taxi
+  demand cannot be tested.
 
 ## Troubleshooting
 

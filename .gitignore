@@ -7,3 +7,7 @@ mta-data/data_*/
 mta-data/out/
 mta-data/target/
 .DS_Store
+
+# Python bytecode
+__pycache__/
+*.pyc

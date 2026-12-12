@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run the analysis queries in analysis/queries/ and save each result as a
-# tab-separated file in analysis/results/ (for example q01_category_summary.tsv).
+# tab-separated file in analysis/results/ (Trino) or analysis/results_hive/ (Hive),
+# for example q01_category_summary.tsv.
 # The queries are written in SQL that both Trino and Hive accept.
 #
 # Usage:
@@ -46,7 +47,7 @@ done
 
 if [ -f "$RESULTS_DIR/q01_category_summary.tsv" ]; then
   echo
-  echo "== Weather category summary (analysis/results/q01_category_summary.tsv)"
+  echo "== Weather category summary (${RESULTS_DIR#"$RBDA_REPO"/}/q01_category_summary.tsv)"
   if command -v column >/dev/null 2>&1; then
     cut -f1,3,7,11,13,14 "$RESULTS_DIR/q01_category_summary.tsv" | column -t -s $'\t'
   else

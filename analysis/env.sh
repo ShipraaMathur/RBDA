@@ -9,7 +9,6 @@ RBDA_REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 export RBDA_REPO
 export ANALYSIS_DIR="$RBDA_REPO/analysis"
 export LOG_DIR="$ANALYSIS_DIR/logs"
-export RESULTS_DIR="$ANALYSIS_DIR/results"
 export WORK_DIR="$ANALYSIS_DIR/work"      # scratch copies of job scripts (not committed)
 export TOOLS_DIR="$ANALYSIS_DIR/tools"    # JDK 17 and Maven for the MTA jobs (not committed)
 
@@ -72,6 +71,12 @@ export TRINO_SERVER="${TRINO_SERVER:-http://localhost:8060}"
 export TRINO_CATALOG="${TRINO_CATALOG:-hive}"
 # Engine for the analysis queries: trino (default) or hive
 export QUERY_ENGINE="${QUERY_ENGINE:-trino}"
+# Where run_queries.sh writes its results: results/ for Trino, results_hive/ for Hive
+if [ "$QUERY_ENGINE" = "hive" ]; then
+  export RESULTS_DIR="${RESULTS_DIR:-$ANALYSIS_DIR/results_hive}"
+else
+  export RESULTS_DIR="${RESULTS_DIR:-$ANALYSIS_DIR/results}"
+fi
 
 # ---------------------------------------------------------------------------
 # Weather categories (see hive/40_weather.sql)
