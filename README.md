@@ -339,4 +339,4 @@ Two independent checks, both reproducible from this repository:
 - The baselines adjust for borough, year, month, day type and hour of day, but not for events such as parades, marathons or service outages.
 - Weather is measured at one station per borough, so short local showers may be labelled differently from conditions elsewhere in the borough.
 - Subway data counts entries only, and hours with zero entries at a station are not recorded by the MTA (they count as 0 here).
-- Taxi trips are not included, so the hypothesis that rain raises taxi demand is untested. Adding TLC trip data is the natural next step: the joined table has room for a `taxi_borough_hour` table (see [`analysis/README.md`](analysis/README.md#what-each-dataset-step-runs)).
+
